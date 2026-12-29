@@ -81,6 +81,17 @@ class MapSimilarityTests(unittest.TestCase):
         self.assertNotIn("elevator", names)
         self.assertEqual(names.count("walkway"), 1)
 
+    def test_map2_excludes_right_boundary_even_when_it_is_lower(self):
+        top = LineString([(1, 8), (9, 8)])
+        inner = LineString([(6, 3), (6, 8)])
+        bottom = LineString([(4, 4), (9, 4)])
+        for right in (LineString([(9, 3), (9, 8)]), LineString([(6, 5), (9, 5)])):
+            for lines in ([inner, top, right, bottom], [bottom, right, top, inner]):
+                with self.subTest(lines=lines):
+                    frame = gpd.GeoDataFrame({"name_norm": ["walkway"] * 4}, geometry=lines)
+                    kept = apply_preset_exclusions(frame, map_number=2)
+                    self.assertCountEqual(list(kept.geometry), [inner, bottom])
+
     def test_apply_preset_exclusions_map3(self):
         rows = [
             {"name_norm": "dancestudio", "geom_type": "Polygon", "centroid_y": 5.0},

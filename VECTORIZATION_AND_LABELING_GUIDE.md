@@ -75,7 +75,7 @@ These objects must not be included in scoring calculations.
 - Breakroom
 - Flagpole
 - Elevator
-- Top 2 walkways (highest Y-centroid walkways)
+- Top walkway (highest centroid Y), then the rightmost remaining walkway (highest centroid X). The two vertical walkways have the same centroid Y in the baseline.
 
 ### Map 3 exclusions
 - Dance Studio

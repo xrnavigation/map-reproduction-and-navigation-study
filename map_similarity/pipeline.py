@@ -177,10 +177,14 @@ def apply_preset_exclusions(gdf: gpd.GeoDataFrame, map_number: int) -> gpd.GeoDa
     if map_number == 2:
         # Requested static exclusions for Map 2.
         filtered = filtered[~filtered["name_norm"].isin({"breakroom", "flagpole", "elevator"})]
-        # "Top 2 roads": remove the top two walkways by y-centroid.
-        walkways = filtered[filtered["name_norm"] == "walkway"].sort_values("centroid_y", ascending=False)
+        # Map 2 has a top crossbar and a right-hand boundary. The two
+        # verticals tie on height in the baseline, so Y alone is unstable.
+        walkways = filtered[filtered["name_norm"] == "walkway"]
         if len(walkways) >= 2:
-            filtered = filtered.drop(index=walkways.head(2).index)
+            centers = walkways.geometry.centroid
+            top = centers.y.idxmax()
+            right = centers.drop(index=top).x.idxmax()
+            filtered = filtered.drop(index=[top, right])
 
     if map_number == 3:
         # Requested static exclusions for Map 3.
