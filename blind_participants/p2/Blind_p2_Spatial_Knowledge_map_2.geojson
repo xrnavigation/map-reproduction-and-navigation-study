@@ -3762,17 +3762,6 @@
         ],
         "type": "Polygon"
       }
-    },
-    {
-      "type": "Feature",
-      "properties": {},
-      "geometry": {
-        "coordinates": [
-          9.997718461100447,
-          3.9876586246502796
-        ],
-        "type": "Point"
-      }
     }
   ]
 }
